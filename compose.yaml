@@ -1,0 +1,22 @@
+﻿services:
+  mysql:
+    image: mysql:8.0
+    container_name: kottra_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Kottra123****
+      MYSQL_DATABASE: KottraDB
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: Kottra123****
+    ports:
+      - "3306:3306"
+    volumes:
+      - kottra_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pKottra123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kottra_mysql_data:
