@@ -60,4 +60,16 @@ class DashboardController extends Controller // Feeds real, user-scoped metrics 
             'peopleCount' // Total contact count.
         )); // End view().
     } // End index.
+    public function statement(): View // Render clean @media print statement.
+    {
+        $userId = auth()->id(); // Current user ID.
+
+        $debts = Debt::query() // Load debts for printable ledger.
+            ->where('user_id', $userId) // Enforce ownership.
+            ->with(['person', 'repayments' => fn ($q) => $q->latest('paid_at')]) // Eager-load contact & history.
+            ->latest() // Newest first.
+            ->get(); // Execute query.
+
+        return view('statement', compact('debts')); // Return print view.
+    } // End statement.
 } // End DashboardController.
